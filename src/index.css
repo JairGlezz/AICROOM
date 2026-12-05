@@ -1,0 +1,566 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-brand-primary: #0038FF;
+  --color-brand-cobalt: #1D4ED8;
+  --color-brand-ink: #0F172A;
+  --color-brand-soft: #EFF6FF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0F172A;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ==========================================================================
+   ARCHITECTURAL BACKGROUNDS & SURFACE TEXTURES (Light Corporate Aesthetic)
+   ========================================================================== */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 56, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 56, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.surface-glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ==========================================================================
+   NATIVE DIALOG TOP-LAYER SCROLL CONTAINMENT & DISCRETE TRANSITIONS
+   Modern Web Guidance: prevent-page-scroll-under-modal-dialog + motion
+   ========================================================================== */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition:
+      opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+}
+
+/* ==========================================================================
+   FORM VALIDATION AFTER INTERACTION
+   Modern Web Guidance: validate-input-after-interaction
+   ========================================================================== */
+.mwg-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.mwg-input:is(:user-invalid, .user-invalid-fallback) + .mwg-error-msg {
+  display: flex;
+}
+
+.mwg-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16A34A;
+}
+
+.mwg-error-msg {
+  display: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   CSS SCROLL-DRIVEN ANIMATIONS (Compositor-thread native)
+   Modern Web Guidance:
+   - scroll-progress-indicator
+   - scroll-entry-exit-effects
+   - parallax-scroll-effects
+   - motion (opt-in inside prefers-reduced-motion: no-preference)
+   ========================================================================== */
+
+/* Base static resting state for scroll progress bar (fallback updates transform) */
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Root Scroll Progress Indicator */
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* 2. View-Timeline Scroll Entry Reveals & Kinetic Motion */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0.15;
+        transform: translateY(38px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes reveal-scale {
+      from {
+        opacity: 0.2;
+        transform: scale(0.94) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes reveal-from-left {
+      from {
+        opacity: 0.15;
+        transform: translateX(-36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes reveal-from-right {
+      from {
+        opacity: 0.15;
+        transform: translateX(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes parallax-layer-shift {
+      from {
+        transform: translateY(var(--parallax-from, 36px));
+      }
+      to {
+        transform: translateY(var(--parallax-to, -36px));
+      }
+    }
+
+    @keyframes kinetic-rail-left {
+      from {
+        transform: translateX(6%);
+      }
+      to {
+        transform: translateX(-14%);
+      }
+    }
+
+    @keyframes kinetic-rail-right {
+      from {
+        transform: translateX(-14%);
+      }
+      to {
+        transform: translateX(6%);
+      }
+    }
+
+    @keyframes grow-bar-x {
+      from {
+        transform: scaleX(0.12);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .sda-reveal-up {
+      animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .sda-reveal-up-delay {
+      animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 36%;
+    }
+
+    .sda-reveal-scale {
+      animation: reveal-scale auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .sda-reveal-left {
+      animation: reveal-from-left auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .sda-reveal-right {
+      animation: reveal-from-right auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .sda-bar-grow {
+      transform-origin: left center;
+      animation: grow-bar-x auto cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 34%;
+    }
+
+    /* Multi-layer Parallax Containers */
+    .parallax-scene {
+      view-timeline: --parallax-scene block;
+    }
+
+    .parallax-layer {
+      animation: parallax-layer-shift auto linear both;
+      animation-timeline: --parallax-scene;
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* Scroll-linked Horizontal Kinetic Rails */
+    .kinetic-strip-wrapper {
+      view-timeline: --kinetic-strip block;
+    }
+
+    .kinetic-rail-left {
+      animation: kinetic-rail-left auto linear both;
+      animation-timeline: --kinetic-strip;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .kinetic-rail-right {
+      animation: kinetic-rail-right auto linear both;
+      animation-timeline: --kinetic-strip;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+
+  /* Entrance micro-animations above the fold (Hero) */
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes subtle-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes pulse-bar {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .hero-stagger-1 {
+    animation: hero-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  }
+
+  .hero-stagger-2 {
+    animation: hero-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+  }
+
+  .hero-stagger-3 {
+    animation: hero-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  }
+
+  .hero-stagger-4 {
+    animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+
+  .animate-pulse-bar {
+    animation: pulse-bar 1.2s ease-in-out infinite;
+  }
+}
+
+/* Fallback transition classes for browsers without native view-timeline support */
+.js-reveal-pending {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   POWERPOINT / KEYNOTE-STYLE DISTINCT SECTION SLIDE TRANSITIONS
+   Opt-in inside prefers-reduced-motion: no-preference; static final state otherwise.
+   ========================================================================== */
+.slide-perspective-stage {
+  perspective: 1400px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ppt-slide-hidden {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .ppt-pre-wipe-right {
+    transform: translateX(-32px);
+  }
+  .ppt-pre-split-vertical {
+    transform: scale(0.95);
+  }
+  .ppt-pre-push-right {
+    transform: translateX(88px) scale(0.98);
+  }
+  .ppt-pre-push-left {
+    transform: translateX(-88px) scale(0.98);
+  }
+  .ppt-pre-flip-3d {
+    transform: rotateX(18deg) translateY(42px) scale(0.94);
+    transform-origin: center top;
+  }
+  .ppt-pre-zoom-uncover {
+    transform: scale(0.88) translateY(44px);
+  }
+  .ppt-pre-diagonal-glide {
+    transform: translate(-44px, 44px) rotate(-1.1deg);
+  }
+  .ppt-pre-unfold-x {
+    transform: scaleX(0.88) scaleY(0.96) translateY(18px);
+  }
+
+  .ppt-slide-enter {
+    animation-fill-mode: both;
+    will-change: transform, opacity;
+  }
+
+  /* 1. Wipe / Curtain Unveil (Barrido horizontal de diapositiva) */
+  @keyframes ppt-wipe-right {
+    0% {
+      opacity: 0;
+      clip-path: inset(0 85% 0 0 round 24px);
+      transform: translateX(-28px);
+    }
+    70% {
+      opacity: 1;
+      clip-path: inset(0 0% 0 0 round 0px);
+    }
+    100% {
+      opacity: 1;
+      clip-path: none;
+      transform: translateX(0);
+    }
+  }
+
+  .ppt-wipe-right {
+    animation: ppt-wipe-right 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 2. Split Vertical Reveal (Apertura tipo Cortina / Dividir) */
+  @keyframes ppt-split-vertical {
+    0% {
+      opacity: 0;
+      clip-path: inset(22% 0 22% 0 round 32px);
+      transform: scale(0.95);
+    }
+    75% {
+      opacity: 1;
+      clip-path: inset(0% 0 0% 0 round 0px);
+    }
+    100% {
+      opacity: 1;
+      clip-path: none;
+      transform: scale(1);
+    }
+  }
+
+  .ppt-split-vertical {
+    animation: ppt-split-vertical 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 3. Push from Right (Empuje lateral derecho tipo PowerPoint) */
+  @keyframes ppt-push-right {
+    0% {
+      opacity: 0;
+      transform: translateX(88px) scale(0.975);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  .ppt-push-right {
+    animation: ppt-push-right 0.82s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 4. Push from Left (Empuje lateral izquierdo) */
+  @keyframes ppt-push-left {
+    0% {
+      opacity: 0;
+      transform: translateX(-88px) scale(0.975);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  .ppt-push-left {
+    animation: ppt-push-left 0.82s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 5. 3D Perspective Flip (Volteo suave en perspectiva 3D) */
+  @keyframes ppt-flip-3d {
+    0% {
+      opacity: 0;
+      transform: rotateX(20deg) translateY(46px) scale(0.94);
+    }
+    100% {
+      opacity: 1;
+      transform: rotateX(0deg) translateY(0) scale(1);
+    }
+  }
+
+  .ppt-flip-3d {
+    transform-origin: center top;
+    animation: ppt-flip-3d 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 6. Zoom & Uncover (Zoom envolvente de diapositiva) */
+  @keyframes ppt-zoom-uncover {
+    0% {
+      opacity: 0;
+      transform: scale(0.88) translateY(44px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .ppt-zoom-uncover {
+    animation: ppt-zoom-uncover 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 7. Diagonal Glide (Entrada diagonal con rotación sutil) */
+  @keyframes ppt-diagonal-glide {
+    0% {
+      opacity: 0;
+      transform: translate(-44px, 44px) rotate(-1.2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+
+  .ppt-diagonal-glide {
+    animation: ppt-diagonal-glide 0.84s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 8. Horizontal Unfold (Desdoblamiento central) */
+  @keyframes ppt-unfold-x {
+    0% {
+      opacity: 0;
+      transform: scaleX(0.86) scaleY(0.95) translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleX(1) scaleY(1) translateY(0);
+    }
+  }
+
+  .ppt-unfold-x {
+    transform-origin: center center;
+    animation: ppt-unfold-x 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js-reveal-pending,
+  .ppt-slide-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
