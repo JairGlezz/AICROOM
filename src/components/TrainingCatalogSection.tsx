@@ -45,7 +45,7 @@ export const TrainingCatalogSection: React.FC<TrainingCatalogSectionProps> = ({
               FÁBRICA DE TALENTO · Catálogo Oficial para Líderes
             </span>
             <h2 className="mt-4 text-3xl font-extrabold leading-[1.08] text-[#0F172A] sm:text-4xl lg:text-[2.75rem]">
-              6 materias diseñadas para transformar hábitos líderes
+              6 habilidades esenciales que valoran los trabajadores en sus líderes
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-slate-600">
               Cada capacitación combina microcápsulas 24/7, simulaciones con IA, guías listas para

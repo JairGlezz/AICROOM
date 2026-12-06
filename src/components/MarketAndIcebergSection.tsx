@@ -24,11 +24,79 @@ import { SlideReveal } from './SlideReveal';
 
 type IcebergLayerId = 'surface' | 'motivos' | 'rasgos' | 'autoconcepto' | 'empatia';
 
+const ICEBERG_LAYERS: Record<
+  IcebergLayerId,
+  {
+    zone: string;
+    title: string;
+    description: string;
+    bullets: string[];
+    isSubmerged: boolean;
+  }
+> = {
+  surface: {
+    zone: 'Punta Visible · Lo observable en el día a día',
+    title: 'Conocimientos técnicos y resultados operativos',
+    description:
+      'Es lo que se percibe a simple vista en la operación diaria: dominio técnico, cumplimiento de tareas y resultados individuales. Aunque es valioso, por sí solo no basta para dirigir equipos ni construir una cultura sólida.',
+    bullets: [
+      'Refleja lo que el líder domina en su especialidad operativa o técnica.',
+      'Necesita complementarse con habilidades blandas para lograr resultados a través del equipo.',
+    ],
+    isSubmerged: false,
+  },
+  motivos: {
+    zone: 'Base Sumergida · Desarrollo de Líderes AICROOM',
+    title: 'Motivos e impulso de liderazgo',
+    description:
+      'Son las fuerzas internas que guían cómo decide y actúa un líder frente a los retos diarios. Trabajar esta dimensión transforma la urgencia operativa en liderazgo con propósito y visión compartida.',
+    bullets: [
+      'Fortalece el compromiso del líder con el crecimiento sostenible de su equipo.',
+      'Ayuda a pasar del control individual al desarrollo de colaboradores autónomos.',
+    ],
+    isSubmerged: true,
+  },
+  rasgos: {
+    zone: 'Base Sumergida · Desarrollo de Líderes AICROOM',
+    title: 'Rasgos conductuales y pensamiento estratégico',
+    description:
+      'Son los patrones constantes de respuesta ante la presión, el cambio y la toma de decisiones. Desarrollarlos permite que cada líder aporte criterio, mejora continua e innovación práctica.',
+    bullets: [
+      'Impulsa la resolución creativa de problemas y la claridad en momentos exigentes.',
+      'Se potencia con el módulo LIDERAZGO ESTRATEGICO Y CREATIVO.',
+    ],
+    isSubmerged: true,
+  },
+  autoconcepto: {
+    zone: 'Base Sumergida · Desarrollo de Líderes AICROOM',
+    title: 'Autoconcepto, seguridad y delegación efectiva',
+    description:
+      'Es la percepción que el líder tiene de su propio rol, sus valores y su forma de ejercer autoridad. Una base firme le permite comunicar con claridad y delegar con confianza sin perder visibilidad.',
+    bullets: [
+      'Libera tiempo clave al instalar acuerdos claros y seguimiento sin microgestión.',
+      'Se fortalece con COMO DELEGAR DE MANERA CLARA y COMUNICACION ASERTIVA.',
+    ],
+    isSubmerged: true,
+  },
+  empatia: {
+    zone: 'Base Sumergida · Desarrollo de Líderes AICROOM',
+    title: 'Empatía, escucha activa y clima laboral',
+    description:
+      'Es la capacidad de comprender a cada integrante del equipo, escuchar con apertura y generar confianza psicológica. Es el pilar que más impacta en el bienestar y la permanencia del talento.',
+    bullets: [
+      'Reduce fricciones internas y previene el desgaste silencioso en las áreas.',
+      'Se potencia con EMPATIZAR, CONOCE A TU EQUIPO y PROMUEVE EL TRABAJO EN EQUIPO.',
+    ],
+    isSubmerged: true,
+  },
+};
+
 export const MarketAndIcebergSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'evidencia' | 'icp'>('evidencia');
   const [selectedSegmentIdx, setSelectedSegmentIdx] = useState(0);
   const [activeIcebergLayer, setActiveIcebergLayer] = useState<IcebergLayerId>('empatia');
 
+  const activeLayer = ICEBERG_LAYERS[activeIcebergLayer];
   const activeSegment = ICP_SEGMENTS[selectedSegmentIdx];
 
   return (
@@ -491,7 +559,7 @@ export const MarketAndIcebergSection: React.FC = () => {
                       fontSize="10.5"
                       fontWeight="600"
                     >
-                      Desempeño técnico y CV
+                      Desempeño técnico
                     </text>
                   </g>
 
@@ -619,9 +687,46 @@ export const MarketAndIcebergSection: React.FC = () => {
                     );
                   })}
                 </div>
+                {/* Selected Iceberg Layer Copy (Focused on Leader Training & Development) */}
+                <div
+                  className={`mt-6 rounded-2xl border p-5 transition-all sm:p-6 ${
+                    activeLayer.isSubmerged
+                      ? 'border-[#0038FF]/20 bg-[#EFF6FF]/65'
+                      : 'border-slate-200 bg-[#F8FAFC]'
+                  }`}
+                >
+                  <p
+                    className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                      activeLayer.isSubmerged ? 'text-[#0038FF]' : 'text-slate-500'
+                    }`}
+                  >
+                    {activeLayer.zone}
+                  </p>
+                  <h4 className="mt-1.5 text-lg font-extrabold text-[#0F172A] sm:text-xl">
+                    {activeLayer.title}
+                  </h4>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+                    {activeLayer.description}
+                  </p>
+                  <ul className="mt-4 space-y-2 border-t border-slate-200/70 pt-3.5">
+                    {activeLayer.bullets.map((b) => (
+                      <li
+                        key={b}
+                        className="flex items-start gap-2 text-xs font-semibold text-[#0F172A]"
+                      >
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            activeLayer.isSubmerged ? 'text-[#0038FF]' : 'text-slate-400'
+                          }`}
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5 text-xs text-slate-500">
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5 text-xs text-slate-500">
                 <span>Pon a prueba este modelo con el diagnóstico interactivo debajo</span>
                 <a
                   href="#diagnostico"

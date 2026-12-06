@@ -1,5 +1,6 @@
 import React from 'react';
 import { AicroomLogo } from './AicroomLogo';
+import hechoEnMexicoLogo from '../assets/logos/hecho_en_mexico.jpeg';
 
 export const Footer: React.FC = () => {
   return (
@@ -18,22 +19,37 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
-            <a href="#propuesta" className="hover:text-[#0038FF]">
-              Propuesta
-            </a>
-            <a href="#evidencia" className="hover:text-[#0038FF]">
-              Evidencia y Mercado
-            </a>
-            <a href="#diagnostico" className="hover:text-[#0038FF]">
-              Diagnóstico IA
-            </a>
-            <a href="#catalogo" className="hover:text-[#0038FF]">
-              Catálogo
-            </a>
-            <a href="#contacto" className="hover:text-[#0038FF]">
-              Piloto y Contacto
-            </a>
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center md:justify-end">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
+              <a href="#propuesta" className="hover:text-[#0038FF]">
+                Propuesta
+              </a>
+              <a href="#evidencia" className="hover:text-[#0038FF]">
+                Evidencia y Mercado
+              </a>
+              <a href="#diagnostico" className="hover:text-[#0038FF]">
+                Diagnóstico IA
+              </a>
+              <a href="#catalogo" className="hover:text-[#0038FF]">
+                Catálogo
+              </a>
+              <a href="#contacto" className="hover:text-[#0038FF]">
+                Piloto y Contacto
+              </a>
+            </div>
+
+            <div className="flex items-center gap-3 border-slate-200 sm:border-l sm:pl-6">
+              <img
+                src={hechoEnMexicoLogo}
+                alt="Distintivo Hecho en México"
+                loading="lazy"
+                className="h-14 w-14 shrink-0 object-contain mix-blend-multiply"
+              />
+              <div className="text-[11px] leading-snug">
+                <p className="font-extrabold text-[#0F172A]">Hecho en México</p>
+                <p className="text-slate-500">Talento e IA mexicana</p>
+              </div>
+            </div>
           </div>
         </div>
 
