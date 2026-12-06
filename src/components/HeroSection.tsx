@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  BrainCircuit,
   AlertTriangle,
   TrendingUp,
   Route,
@@ -12,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { RadarChart, type RadarMetric } from './RadarChart';
+import { AicroomBot } from './AicroomBot';
 
 interface HeroSectionProps {
   onOpenPilotModal: () => void;
@@ -253,29 +253,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
               </div>
             </div>
 
-            {/* Right Column: Layered Multi-Depth Parallax Executive Console */}
-            <div className="relative lg:col-span-6">
-              {/* Floating Satellite Card Top-Left (Moves faster on scroll) */}
-              <div
-                className="parallax-layer relative z-20 mb-3 inline-flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white px-4 py-3 shadow-lg shadow-slate-900/[0.07] sm:absolute sm:-left-6 sm:-top-5 sm:mb-0"
-                style={
-                  {
-                    '--parallax-from': '16px',
-                    '--parallax-to': '-34px',
-                  } as React.CSSProperties
-                }
-              >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                  <AlertTriangle className="h-4.5 w-4.5" />
+            {/* Right Column: Layered Executive Console (Zero-Overlap Architecture) */}
+            <div className="relative space-y-3.5 lg:col-span-6">
+              {/* Top Non-Overlapping Status Row: Alert Pill + Living AI Companion */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white px-4 py-2.5 shadow-md shadow-slate-900/[0.05]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                    <AlertTriangle className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                      Brecha prioritaria IA
+                    </p>
+                    <p className="text-xs font-extrabold text-[#0F172A]">
+                      {profile.criticalGapTitle}{' '}
+                      <span className="text-amber-700">{profile.criticalGapDelta}</span>
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
-                    Brecha prioritaria IA
-                  </p>
-                  <p className="text-xs font-extrabold text-[#0F172A]">
-                    {profile.criticalGapTitle}{' '}
-                    <span className="text-amber-700">{profile.criticalGapDelta}</span>
-                  </p>
+
+                <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#0038FF]/15 bg-[#EFF6FF]/90 px-3.5 py-2 shadow-xs">
+                  <AicroomBot size={24} variant="cobalt-circle" mood="idle" />
+                  <div className="pr-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#0038FF]">
+                      IA AICROOM Activa
+                    </p>
+                    <p className="text-[11px] font-semibold text-[#0F172A]">
+                      Evaluando habilidades blandas
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -285,16 +291,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
                 style={
                   {
                     '--parallax-from': '6px',
-                    '--parallax-to': '-14px',
+                    '--parallax-to': '-12px',
                   } as React.CSSProperties
                 }
               >
                 {/* Console Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0038FF] text-white">
-                      <BrainCircuit className="h-4 w-4" />
-                    </div>
+                  <div className="flex items-center gap-3">
+                    <AicroomBot size={26} variant="cobalt-circle" mood="idle" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0038FF]">
                         AICROOM AI ENGINE
@@ -394,16 +398,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
                 </div>
               </div>
 
-              {/* Floating Satellite Card Bottom-Right (Opposing Parallax Depth) */}
-              <div
-                className="parallax-layer relative z-20 mt-3 flex items-center justify-between gap-4 rounded-2xl border border-[#0038FF]/20 bg-[#0F172A] px-4 py-3.5 text-white shadow-xl shadow-slate-900/20 sm:absolute sm:-bottom-6 sm:-right-4 sm:mt-0"
-                style={
-                  {
-                    '--parallax-from': '36px',
-                    '--parallax-to': '-32px',
-                  } as React.CSSProperties
-                }
-              >
+              {/* Bottom Status Card (Cleanly Docked Below — Zero Overlap) */}
+              <div className="relative z-20 flex items-center justify-between gap-4 rounded-2xl border border-[#0038FF]/20 bg-[#0F172A] px-5 py-3.5 text-white shadow-xl shadow-slate-900/15">
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0038FF] text-white">
                     <TrendingUp className="h-4.5 w-4.5" />

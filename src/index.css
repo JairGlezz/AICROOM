@@ -551,6 +551,209 @@ dialog::backdrop {
     transform-origin: center center;
     animation: ppt-unfold-x 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+
+  /* ==========================================================================
+     LIVING AICROOM AI ROBOT ANIMATIONS
+     Gentle breathing float, natural double blink, subtle gaze, signal wave,
+     and staggered 4-point sparkles. Smooth compositor transforms only.
+     ========================================================================== */
+  @keyframes bot-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-4.5px) rotate(-1.4deg);
+    }
+  }
+
+  @keyframes bot-float-thinking {
+    0%, 100% {
+      transform: translateY(0px) rotate(-2.5deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(2.5deg);
+    }
+  }
+
+  @keyframes bot-blink {
+    0%, 44%, 48%, 92%, 96%, 100% {
+      transform: scaleY(1);
+    }
+    46%, 94% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  @keyframes bot-gaze {
+    0%, 28%, 100% {
+      transform: translate(0px, 0px);
+    }
+    36%, 54% {
+      transform: translate(2.6px, -0.8px);
+    }
+    64%, 80% {
+      transform: translate(-2.4px, 0.5px);
+    }
+  }
+
+  @keyframes bot-antenna-pulse {
+    0%, 100% {
+      opacity: 0.95;
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: translateY(-2.5px) scale(1.08);
+    }
+  }
+
+  @keyframes bot-sparkle-twinkle {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.74) rotate(12deg);
+    }
+  }
+
+  .aicroom-bot-idle .bot-body-float {
+    animation: bot-float 3.8s ease-in-out infinite;
+  }
+
+  .aicroom-bot-thinking .bot-body-float {
+    animation: bot-float-thinking 1.6s ease-in-out infinite;
+  }
+
+  .aicroom-bot-happy .bot-body-float {
+    animation: bot-float 2.4s ease-in-out infinite;
+  }
+
+  .aicroom-bot-svg .bot-eye-blink {
+    animation: bot-blink 5.2s ease-in-out infinite;
+  }
+
+  .aicroom-bot-svg .bot-eyes-gaze {
+    animation: bot-gaze 6.4s ease-in-out infinite;
+  }
+
+  .aicroom-bot-svg .bot-antenna-wave {
+    animation: bot-antenna-pulse 2.4s ease-in-out infinite;
+  }
+
+  .aicroom-bot-thinking .bot-antenna-wave {
+    animation-duration: 0.95s;
+  }
+
+  .aicroom-bot-svg .bot-sparkle-1 {
+    animation: bot-sparkle-twinkle 2.8s ease-in-out infinite;
+  }
+
+  .aicroom-bot-svg .bot-sparkle-2 {
+    animation: bot-sparkle-twinkle 2.8s ease-in-out 0.9s infinite;
+  }
+
+  .aicroom-bot-svg .bot-sparkle-3 {
+    animation: bot-sparkle-twinkle 2.8s ease-in-out 1.7s infinite;
+  }
+
+  .aicroom-bot-svg:hover .bot-body-float {
+    animation-duration: 1.5s;
+  }
+
+  /* ==========================================================================
+     WELCOME INTRO CURTAIN ANIMATIONS (AI Greeting + AICROOM Reveal)
+     ========================================================================== */
+  @keyframes intro-bot-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(34px) scale(0.76);
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(-6px) scale(1.04);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes intro-rise-fade {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes intro-halo-expand {
+    0% {
+      opacity: 0.75;
+      transform: scale(0.82);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.58);
+    }
+  }
+
+  @keyframes intro-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes intro-curtain-up {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+
+  .intro-bot-enter {
+    animation: intro-bot-pop 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  }
+
+  .intro-speech-enter {
+    animation: intro-rise-fade 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+
+  .intro-brand-enter {
+    animation: intro-rise-fade 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+  }
+
+  .intro-subtitle-enter {
+    animation: intro-rise-fade 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+  }
+
+  .intro-halo-ring {
+    animation: intro-halo-expand 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s infinite;
+  }
+
+  .intro-halo-ring-delay {
+    animation: intro-halo-expand 1.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s infinite;
+  }
+
+  .intro-progress-fill {
+    animation: intro-progress 2.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  .intro-curtain-exit {
+    animation: intro-curtain-up 0.6s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+    pointer-events: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

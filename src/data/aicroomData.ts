@@ -482,25 +482,29 @@ export const PRIORITY_HUBS = [
 
 export const INSTITUTIONAL_ALLIES = [
   {
+    id: 'cetiem' as const,
     name: 'CETIEM S.C.',
     year: '2026 · Incubación Activa',
     detail:
       'Centro Estudiantil de Tecnología, Innovación y Emprendimiento, Sociedad Civil — incubación y fortalecimiento estratégico.',
   },
   {
+    id: 'santander' as const,
     name: 'Santander X Explorer',
     year: '2025 · Agenda ODS 2030',
     detail:
       'Proyecto aceptado en la convocatoria orientada a impulsar soluciones alineadas a los Objetivos de Desarrollo Sostenible (ONU).',
   },
   {
+    id: 'posible' as const,
     name: 'POSIBLE',
     year: '2024 · Fundación Televisa',
     detail:
       'Programa nacional de emprendimiento concluido satisfactoriamente dentro del ecosistema de democracia emprendedora en México.',
   },
   {
-    name: 'BertNegocios & PROMTEC',
+    id: 'bertnegocios' as const,
+    name: 'BertNegocios',
     year: 'Alianzas y Venture Building',
     detail:
       'Acompañamiento de ecosistema de negocios, validación B2B y arquitectura de piloto híbrido con enfoque en Product-Market Fit.',

@@ -8,6 +8,7 @@ import {
   ArrowRight,
   CalendarCheck,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -18,6 +19,8 @@ import { HowItWorksSection } from './components/HowItWorksSection';
 import { TrustPrivacyContactSection } from './components/TrustPrivacyContactSection';
 import { Footer } from './components/Footer';
 import { AccessibleDialog } from './components/AccessibleDialog';
+import { AicroomBot } from './components/AicroomBot';
+import { WelcomeIntro } from './components/WelcomeIntro';
 import { useScrollEnhancements } from './hooks/useScrollAnimations';
 import type { CourseModule } from './data/aicroomData';
 
@@ -26,6 +29,7 @@ const TRACKED_SECTIONS = ['propuesta', 'evidencia', 'diagnostico', 'catalogo', '
 export function App() {
   const [selectedCourse, setSelectedCourse] = useState<CourseModule | null>(null);
   const [pilotModalOpen, setPilotModalOpen] = useState(false);
+  const [botDockVisible, setBotDockVisible] = useState(true);
   const { isScrolled, activeSection } = useScrollEnhancements(TRACKED_SECTIONS);
 
   const handleGoToContactFromModal = () => {
@@ -38,6 +42,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#0F172A]">
+      <WelcomeIntro />
       <Navbar
         onOpenPilotModal={() => setPilotModalOpen(true)}
         isScrolled={isScrolled}
@@ -57,6 +62,34 @@ export function App() {
       </main>
 
       <Footer />
+
+      {/* Living Floating AICROOM AI Companion (Dismissible) */}
+      {botDockVisible && (
+        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2">
+          <a
+            href="#diagnostico"
+            className="group inline-flex items-center gap-3 rounded-full border border-[#0038FF]/20 bg-white/95 py-1.5 pl-2 pr-4 shadow-xl shadow-slate-900/10 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#0038FF]/50 hover:shadow-2xl"
+          >
+            <AicroomBot size={30} variant="cobalt-circle" mood="idle" />
+            <span className="hidden text-left sm:block">
+              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#0038FF]">
+                IA AICROOM
+              </span>
+              <span className="block text-xs font-bold text-[#0F172A] group-hover:text-[#0038FF]">
+                Probar diagnóstico
+              </span>
+            </span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setBotDockVisible(false)}
+            aria-label="Ocultar asistente flotante"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Course Preview Native Modal Dialog */}
       <AccessibleDialog

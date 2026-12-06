@@ -16,6 +16,37 @@ import {
 } from 'lucide-react';
 import { INSTITUTIONAL_ALLIES } from '../data/aicroomData';
 import { SlideReveal } from './SlideReveal';
+import { AicroomBot } from './AicroomBot';
+import cetiemLogo from '../assets/logos/cetiem.png';
+import santanderLogo from '../assets/logos/santander.png';
+import posibleLogo from '../assets/logos/posible.png';
+import bertnegociosLogo from '../assets/logos/bertnegocios.png';
+
+const ALLY_LOGOS: Record<
+  (typeof INSTITUTIONAL_ALLIES)[number]['id'],
+  { src: string; alt: string; imgClass: string }
+> = {
+  cetiem: {
+    src: cetiemLogo,
+    alt: 'Logotipo de CETIEM S.C.',
+    imgClass: 'max-h-11 max-w-[165px]',
+  },
+  santander: {
+    src: santanderLogo,
+    alt: 'Logotipo de Santander X',
+    imgClass: 'max-h-11 max-w-[175px]',
+  },
+  posible: {
+    src: posibleLogo,
+    alt: 'Logotipo de POSIBLE Fundación Televisa',
+    imgClass: 'max-h-10 max-w-[210px]',
+  },
+  bertnegocios: {
+    src: bertnegociosLogo,
+    alt: 'Logotipo de BertNegocios',
+    imgClass: 'h-12 w-12',
+  },
+};
 
 const PILOT_EMAIL_RECIPIENT = 'geovaniromero2025@gmail.com';
 const PILOT_FORM_ENDPOINT =
@@ -191,22 +222,35 @@ export const TrustPrivacyContactSection: React.FC = () => {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {INSTITUTIONAL_ALLIES.map((ally) => (
-              <div
-                key={ally.name}
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-[#0038FF]/35 hover:shadow-lg hover:shadow-slate-900/[0.05]"
-              >
-                <div>
-                  <span className="inline-block rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-bold text-[#0038FF]">
-                    {ally.year}
-                  </span>
-                  <h3 className="mt-4 text-lg font-extrabold text-[#0F172A] transition-colors group-hover:text-[#0038FF]">
-                    {ally.name}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{ally.detail}</p>
+            {INSTITUTIONAL_ALLIES.map((ally) => {
+              const logo = ALLY_LOGOS[ally.id];
+              return (
+                <div
+                  key={ally.id}
+                  className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-[#0038FF]/35 hover:shadow-lg hover:shadow-slate-900/[0.05]"
+                >
+                  <div>
+                    {/* Adapted Partner Logo Stage */}
+                    <div className="flex h-20 items-center justify-center rounded-2xl border border-slate-100 bg-[#F8FAFC] px-4 transition-colors group-hover:border-[#0038FF]/15 group-hover:bg-[#EFF6FF]/45">
+                      <img
+                        src={logo.src}
+                        alt={logo.alt}
+                        loading="lazy"
+                        className={`object-contain transition-transform duration-300 group-hover:scale-[1.04] ${logo.imgClass}`}
+                      />
+                    </div>
+
+                    <span className="mt-4 inline-block rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-bold text-[#0038FF]">
+                      {ally.year}
+                    </span>
+                    <h3 className="mt-3 text-lg font-extrabold text-[#0F172A] transition-colors group-hover:text-[#0038FF]">
+                      {ally.name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600">{ally.detail}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         </SlideReveal>
@@ -276,12 +320,20 @@ export const TrustPrivacyContactSection: React.FC = () => {
         <SlideReveal transition="zoom-uncover">
         <div id="contacto" className="mt-14 grid gap-8 lg:grid-cols-12">
           {/* Contact & Pilot Info Card */}
-          <div className="flex flex-col justify-between rounded-[32px] bg-[#0038FF] p-7 text-white shadow-xl shadow-[#0038FF]/20 sm:p-9 lg:col-span-5">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[32px] bg-[#0038FF] p-7 text-white shadow-xl shadow-[#0038FF]/20 sm:p-9 lg:col-span-5">
             <div>
-              <span className="inline-flex items-center rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                Programa Piloto B2B · MiPyMEs
-              </span>
-              <h3 className="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl">
+              <div className="flex items-start justify-between gap-4">
+                <span className="inline-flex items-center rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                  Programa Piloto B2B · MiPyMEs
+                </span>
+                <AicroomBot
+                  size={66}
+                  variant="on-blue"
+                  mood="happy"
+                  label="Asistente IA AICROOM"
+                />
+              </div>
+              <h3 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl">
                 Lleva la FÁBRICA DE TALENTO a tu organización
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-blue-100">

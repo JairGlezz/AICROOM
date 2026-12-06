@@ -11,6 +11,7 @@ import {
   BarChart3,
 } from 'lucide-react';
 import { SlideReveal } from './SlideReveal';
+import { AicroomBot } from './AicroomBot';
 
 interface HowItWorksSectionProps {
   onOpenPilotModal: () => void;
@@ -119,14 +120,17 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ onOpenPilo
               hasta lograr adopción real.
             </p>
 
-            {/* Mandatory Key Phrase Callout */}
-            <div className="mt-6 rounded-2xl border border-[#0038FF]/20 bg-[#EFF6FF]/60 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0038FF]">
-                Filosofía AICROOM
-              </p>
-              <p className="mt-1 text-base font-extrabold text-[#0F172A]">
-                “Líderes estratégicos como apuesta del crecimiento empresarial”
-              </p>
+            {/* Mandatory Key Phrase Callout with Living AICROOM Bot */}
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#0038FF]/20 bg-[#EFF6FF]/65 p-4">
+              <AicroomBot size={36} variant="cobalt-circle" mood="idle" />
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0038FF]">
+                  Filosofía AICROOM
+                </p>
+                <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] sm:text-base">
+                  “Líderes estratégicos como apuesta del crecimiento empresarial”
+                </p>
+              </div>
             </div>
 
             {/* Live Scrollytelling Progress Rail */}
