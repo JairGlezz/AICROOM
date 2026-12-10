@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, Sparkles, ArrowRight } from 'lucide-react';
 import { AicroomLogo } from './AicroomLogo';
+import { Link } from '../routes/router';
 
 interface NavbarProps {
   onOpenPilotModal: () => void;
@@ -50,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <nav
-            className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-[#F8FAFC]/80 p-1 lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-[#F8FAFC]/80 p-1 xl:flex"
             aria-label="Navegación principal"
           >
             {NAV_LINKS.map((link) => {
@@ -71,7 +72,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <Link to="/acceso" className="rounded-lg px-2 py-2 text-[13px] font-bold text-[#0038FF] hover:bg-[#EFF6FF]">
+              Explorar plataforma
+            </Link>
             <a
               href="#diagnostico"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0F172A] transition-all hover:border-[#0038FF]/40 hover:bg-[#EFF6FF] hover:text-[#0038FF]"
@@ -94,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 xl:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         />
 
         {mobileMenuOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 lg:hidden">
+          <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 xl:hidden">
             <nav className="flex flex-col gap-1" aria-label="Navegación móvil">
               {NAV_LINKS.map((link) => (
                 <a
@@ -125,6 +129,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
             </nav>
             <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
+              <Link
+                to="/acceso"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl bg-[#EFF6FF] px-4 py-2.5 text-center text-sm font-bold text-[#0038FF]"
+              >
+                Explorar plataforma
+              </Link>
               <a
                 href="#diagnostico"
                 onClick={() => setMobileMenuOpen(false)}

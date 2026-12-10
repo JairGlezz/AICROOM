@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { RadarChart, type RadarMetric } from './RadarChart';
 import { AicroomBot } from './AicroomBot';
+import { COMPETENCY_RADAR_LABELS, courseTitle } from '../data/aicroomData';
+import { Link } from '../routes/router';
 
 interface HeroSectionProps {
   onOpenPilotModal: () => void;
@@ -41,17 +43,17 @@ const PREVIEW_PROFILES: HeroPreviewProfile[] = [
     criticalGapDelta: '-28 pts',
     retentionLift: '3 módulos prioritarios',
     metrics: [
-      { label: 'Equipo', score: 74, target: 82 },
-      { label: 'Delegación', score: 58, target: 84 },
-      { label: 'Empatía', score: 66, target: 78 },
-      { label: 'Colaboración', score: 82, target: 82 },
-      { label: 'Estrategia', score: 54, target: 82 },
-      { label: 'Asertividad', score: 74, target: 84 },
+      { label: COMPETENCY_RADAR_LABELS.conoce_equipo, score: 74, target: 82 },
+      { label: COMPETENCY_RADAR_LABELS.delegacion, score: 58, target: 84 },
+      { label: COMPETENCY_RADAR_LABELS.empatia, score: 66, target: 78 },
+      { label: COMPETENCY_RADAR_LABELS.trabajo_equipo, score: 82, target: 82 },
+      { label: COMPETENCY_RADAR_LABELS.liderazgo_estrategico, score: 54, target: 82 },
+      { label: COMPETENCY_RADAR_LABELS.comunicacion_asertiva, score: 74, target: 84 },
     ],
     path: [
-      'LIDERAZGO ESTRATEGICO Y CREATIVO',
-      'COMO DELEGAR DE MANERA CLARA',
-      'EMPATIZAR',
+      courseTitle('liderazgo_estrategico'),
+      courseTitle('delegacion'),
+      courseTitle('empatia'),
     ],
   },
   {
@@ -64,17 +66,17 @@ const PREVIEW_PROFILES: HeroPreviewProfile[] = [
     criticalGapDelta: '-19 pts',
     retentionLift: '2 módulos prioritarios',
     metrics: [
-      { label: 'Equipo', score: 64, target: 78 },
-      { label: 'Delegación', score: 78, target: 76 },
-      { label: 'Empatía', score: 56, target: 75 },
-      { label: 'Colaboración', score: 84, target: 82 },
-      { label: 'Estrategia', score: 76, target: 70 },
-      { label: 'Asertividad', score: 82, target: 80 },
+      { label: COMPETENCY_RADAR_LABELS.conoce_equipo, score: 64, target: 78 },
+      { label: COMPETENCY_RADAR_LABELS.delegacion, score: 78, target: 76 },
+      { label: COMPETENCY_RADAR_LABELS.empatia, score: 56, target: 75 },
+      { label: COMPETENCY_RADAR_LABELS.trabajo_equipo, score: 84, target: 82 },
+      { label: COMPETENCY_RADAR_LABELS.liderazgo_estrategico, score: 76, target: 70 },
+      { label: COMPETENCY_RADAR_LABELS.comunicacion_asertiva, score: 82, target: 80 },
     ],
     path: [
-      'EMPATIZAR',
-      'CONOCE A TU EQUIPO',
-      'PROMUEVE EL TRABAJO EN EQUIPO',
+      courseTitle('empatia'),
+      courseTitle('conoce_equipo'),
+      courseTitle('trabajo_equipo'),
     ],
   },
   {
@@ -87,17 +89,17 @@ const PREVIEW_PROFILES: HeroPreviewProfile[] = [
     criticalGapDelta: '-18 pts',
     retentionLift: '2 módulos de escala',
     metrics: [
-      { label: 'Equipo', score: 80, target: 80 },
-      { label: 'Delegación', score: 68, target: 86 },
-      { label: 'Empatía', score: 76, target: 80 },
-      { label: 'Colaboración', score: 82, target: 80 },
-      { label: 'Estrategia', score: 86, target: 90 },
-      { label: 'Asertividad', score: 84, target: 88 },
+      { label: COMPETENCY_RADAR_LABELS.conoce_equipo, score: 80, target: 80 },
+      { label: COMPETENCY_RADAR_LABELS.delegacion, score: 68, target: 86 },
+      { label: COMPETENCY_RADAR_LABELS.empatia, score: 76, target: 80 },
+      { label: COMPETENCY_RADAR_LABELS.trabajo_equipo, score: 82, target: 80 },
+      { label: COMPETENCY_RADAR_LABELS.liderazgo_estrategico, score: 86, target: 90 },
+      { label: COMPETENCY_RADAR_LABELS.comunicacion_asertiva, score: 84, target: 88 },
     ],
     path: [
-      'COMO DELEGAR DE MANERA CLARA',
-      'LIDERAZGO ESTRATEGICO Y CREATIVO',
-      'COMUNICACION ASERTIVA',
+      courseTitle('delegacion'),
+      courseTitle('liderazgo_estrategico'),
+      courseTitle('comunicacion_asertiva'),
     ],
   },
 ];
@@ -112,12 +114,12 @@ const KINETIC_ROW_ONE = [
 ];
 
 const KINETIC_ROW_TWO = [
-  'CONOCE A TU EQUIPO',
-  'COMO DELEGAR DE MANERA CLARA',
-  'EMPATIZAR',
-  'PROMUEVE EL TRABAJO EN EQUIPO',
-  'LIDERAZGO ESTRATEGICO Y CREATIVO',
-  'COMUNICACION ASERTIVA',
+  courseTitle('conoce_equipo'),
+  courseTitle('delegacion'),
+  courseTitle('empatia'),
+  courseTitle('trabajo_equipo'),
+  courseTitle('liderazgo_estrategico'),
+  courseTitle('comunicacion_asertiva'),
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) => {
@@ -208,7 +210,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
               </div>
 
               {/* Action Buttons */}
-              <div className="hero-stagger-4 mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <div className="hero-stagger-4 mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href="#diagnostico"
                   className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#0038FF] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-[#0038FF]/25 transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0038FF]"
@@ -226,6 +228,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
                   <ArrowUpRight className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#0038FF]" />
                 </button>
               </div>
+
+              <Link
+                to="/acceso"
+                className="hero-stagger-4 mt-4 inline-flex items-center gap-2 rounded font-bold text-[#0038FF] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                Explorar plataforma <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
 
               {/* Clean Architectural Key Facts Bar */}
               <div className="hero-stagger-4 mt-10 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-7">

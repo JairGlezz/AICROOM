@@ -767,3 +767,27 @@ dialog::backdrop {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   PRINT: reportes de RH y recursos educativos (vista imprimible / guardar como PDF)
+   Solo se imprime el contenido marcado con .print-area.
+   ========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  dialog::backdrop {
+    background: none;
+  }
+}

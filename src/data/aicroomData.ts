@@ -6,10 +6,48 @@ export type CompetencyKey =
   | 'liderazgo_estrategico'
   | 'comunicacion_asertiva';
 
+/**
+ * Tabla de correspondencia competencia evaluada → capacitación (verificada en el código):
+ *
+ * | CompetencyKey          | Pregunta | Código  | Capacitación solicitada por RH     |
+ * |------------------------|----------|---------|------------------------------------|
+ * | conoce_equipo          | q1       | MOD-01  | Conoce a tu equipo                 |
+ * | delegacion             | q2       | MOD-02  | Cómo delegar de manera clara       |
+ * | empatia                | q3       | MOD-03  | Empatizar                          |
+ * | trabajo_equipo         | q4       | MOD-04  | Promueve el trabajo en equipo      |
+ * | liderazgo_estrategico  | q5       | MOD-05  | Liderazgo estratégico y creativo   |
+ * | comunicacion_asertiva  | q6       | MOD-06  | Comunicación asertiva              |
+ *
+ * La relación es 1:1 y semánticamente correcta, por lo que se conservan los identificadores,
+ * las preguntas y los benchmarks. `title` (mayúsculas, usado por la landing) no se modifica;
+ * `name` es la forma legible con acentos para la plataforma.
+ */
+export const COMPETENCY_KEYS: CompetencyKey[] = [
+  'conoce_equipo',
+  'delegacion',
+  'empatia',
+  'trabajo_equipo',
+  'liderazgo_estrategico',
+  'comunicacion_asertiva',
+];
+
+/** Etiquetas cortas usadas en gráficas radiales (antes duplicadas en Hero y simulador). */
+export const COMPETENCY_RADAR_LABELS: Record<CompetencyKey, string> = {
+  conoce_equipo: 'Equipo',
+  delegacion: 'Delegación',
+  empatia: 'Empatía',
+  trabajo_equipo: 'Colaboración',
+  liderazgo_estrategico: 'Estrategia',
+  comunicacion_asertiva: 'Asertividad',
+};
+
 export interface CourseModule {
   id: CompetencyKey;
   code: string;
+  /** Título comercial en mayúsculas (landing). */
   title: string;
+  /** Nombre legible de la capacitación (plataforma). */
+  name: string;
   shortLabel: string;
   duration: string;
   level: string;
@@ -27,6 +65,8 @@ export interface DiagnosticQuestion {
   competencyLabel: string;
   scenario: string;
   options: {
+    /** Identificador estable de la opción (p. ej. "q1-a"). */
+    id: string;
     label: string;
     description: string;
     score: number; // 25 to 100
@@ -104,6 +144,7 @@ export const COURSES: CourseModule[] = [
     id: 'conoce_equipo',
     code: 'MOD-01',
     title: 'CONOCE A TU EQUIPO',
+    name: 'Conoce a tu equipo',
     shortLabel: 'Conocimiento del Equipo',
     duration: '4 semanas · 6 cápsulas',
     level: 'Base de Liderazgo',
@@ -130,6 +171,7 @@ export const COURSES: CourseModule[] = [
     id: 'delegacion',
     code: 'MOD-02',
     title: 'COMO DELEGAR DE MANERA CLARA',
+    name: 'Cómo delegar de manera clara',
     shortLabel: 'Delegación Efectiva',
     duration: '3 semanas · 5 cápsulas',
     level: 'Gestión Operativa',
@@ -156,6 +198,7 @@ export const COURSES: CourseModule[] = [
     id: 'empatia',
     code: 'MOD-03',
     title: 'EMPATIZAR',
+    name: 'Empatizar',
     shortLabel: 'Empatía y Escucha Activa',
     duration: '4 semanas · 6 cápsulas',
     level: 'Inteligencia Relacional',
@@ -182,6 +225,7 @@ export const COURSES: CourseModule[] = [
     id: 'trabajo_equipo',
     code: 'MOD-04',
     title: 'PROMUEVE EL TRABAJO EN EQUIPO',
+    name: 'Promueve el trabajo en equipo',
     shortLabel: 'Trabajo en Equipo',
     duration: '3 semanas · 5 cápsulas',
     level: 'Cultura Colaborativa',
@@ -208,6 +252,7 @@ export const COURSES: CourseModule[] = [
     id: 'liderazgo_estrategico',
     code: 'MOD-05',
     title: 'LIDERAZGO ESTRATEGICO Y CREATIVO',
+    name: 'Liderazgo estratégico y creativo',
     shortLabel: 'Liderazgo Estratégico',
     duration: '5 semanas · 7 cápsulas',
     level: 'Dirección y Crecimiento',
@@ -234,6 +279,7 @@ export const COURSES: CourseModule[] = [
     id: 'comunicacion_asertiva',
     code: 'MOD-06',
     title: 'COMUNICACION ASERTIVA',
+    name: 'Comunicación asertiva',
     shortLabel: 'Comunicación Asertiva',
     duration: '3 semanas · 5 cápsulas',
     level: 'Influencia y Claridad',
@@ -267,16 +313,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Un colaborador clave ha bajado su ritmo durante las últimas tres semanas, aunque cumple con entregas mínimas. ¿Cuál suele ser la reacción habitual del líder?',
     options: [
       {
+        id: 'q1-a',
         label: 'Solo revisa los indicadores de entrega al cierre de mes',
         description: 'Enfoque exclusivamente operativo sin conversación individual.',
         score: 38,
       },
       {
+        id: 'q1-b',
         label: 'Pregunta brevemente en pasillo si todo está bien',
         description: 'Interés informal sin explorar motivadores ni carga real.',
         score: 62,
       },
       {
+        id: 'q1-c',
         label: 'Agenda una sesión 1 a 1 para escuchar motivadores, bloqueos y plan de desarrollo',
         description: 'Diagnóstico proactivo de la base humana y señales de rotación.',
         score: 92,
@@ -291,16 +340,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Se asigna un proyecto urgente al área con fecha límite en 10 días. ¿Cómo distribuye el líder la carga de trabajo?',
     options: [
       {
+        id: 'q2-a',
         label: 'Asume personalmente las tareas críticas para evitar errores',
         description: 'Concentración técnica que genera cuello de botella y agotamiento.',
         score: 36,
       },
       {
+        id: 'q2-b',
         label: 'Asigna tareas verbalmente y revisa hasta el día de la entrega',
         description: 'Delegación sin criterios claros ni puntos de control intermedios.',
         score: 60,
       },
       {
+        id: 'q2-c',
         label: 'Define responsables, estándar de calidad, plazos y un chequeo breve a mitad de camino',
         description: 'Delegación estructurada que combina autonomía y seguimiento.',
         score: 90,
@@ -315,16 +367,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Durante un pico de presión comercial, un integrante expresa sobrecarga y frustración frente al grupo. ¿Cómo responde el líder?',
     options: [
       {
+        id: 'q3-a',
         label: 'Minimiza el comentario recordando que todos tienen presión por igual',
         description: 'Invalidación emocional que deteriora la confianza y eleva riesgo de renuncia.',
         score: 34,
       },
       {
+        id: 'q3-b',
         label: 'Escucha el desahogo pero continúa sin ajustar prioridades ni dar contención',
         description: 'Escucha pasiva sin traducción en apoyo o claridad.',
         score: 64,
       },
       {
+        id: 'q3-c',
         label: 'Valida la carga en privado, escucha activamente y reprioriza juntos las entregas críticas',
         description: 'Equilibrio entre empatía humana y foco en resultados.',
         score: 93,
@@ -339,16 +394,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Surge un roce recurrente entre dos perfiles clave que atrasa entregas entre áreas. ¿Cómo interviene el líder?',
     options: [
       {
+        id: 'q4-a',
         label: 'Separa sus tareas para que no interactúen y evita abordar la fricción',
         description: 'Crea silos internos que perpetúan el mal clima.',
         score: 40,
       },
       {
+        id: 'q4-b',
         label: 'Les pide por separado que mejoren su actitud para cumplir la meta',
         description: 'Intervención reactiva sin construir acuerdos compartidos.',
         score: 62,
       },
       {
+        id: 'q4-c',
         label: 'Facilita una reunión orientada a acuerdos, interdependencias y objetivo común',
         description: 'Construcción deliberada de cohesión y corresponsabilidad.',
         score: 91,
@@ -363,16 +421,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Si dirección pidiera escribir en una hoja la estrategia del negocio y cómo su área contribuye a la rentabilidad este trimestre, ¿qué ocurriría?',
     options: [
       {
+        id: 'q5-a',
         label: 'Describiría solo tareas rutinarias sin conectarlas con metas del negocio',
         description: 'Operación en modo reactivo ("apagar incendios") sin visión estratégica.',
         score: 35,
       },
       {
+        id: 'q5-b',
         label: 'Mencionaría metas generales de ventas o servicio, pero sin plan de mejora propio',
         description: 'Conocimiento parcial sin iniciativa creativa de procesos.',
         score: 61,
       },
       {
+        id: 'q5-c',
         label: 'Articularía objetivos clave, indicadores de impacto y propuestas concretas de mejora',
         description: 'Liderazgo estratégico alineado al crecimiento empresarial.',
         score: 92,
@@ -387,16 +448,19 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
       'Un colaborador repite un error que impactó a un cliente interno. ¿Cómo entrega el líder la retroalimentación?',
     options: [
       {
+        id: 'q6-a',
         label: 'Corrige el error directamente o expresa molestia sin explicar qué cambiar',
         description: 'Comunicación reactiva o evasiva que genera miedo o confusión.',
         score: 37,
       },
       {
+        id: 'q6-b',
         label: 'Señala el fallo en un mensaje escrito rápido para salir del paso',
         description: 'Retroalimentación incompleta sin confirmar comprensión ni acuerdo.',
         score: 63,
       },
       {
+        id: 'q6-c',
         label: 'Expone hechos concretos, impacto y acuerda con respeto el nuevo estándar esperado',
         description: 'Comunicación asertiva, clara y orientada al desarrollo.',
         score: 94,
@@ -531,3 +595,13 @@ export const FOUNDING_TEAM = [
     initials: 'DD',
   },
 ];
+
+/** Busca la ficha de capacitación de una competencia (relación 1:1). */
+export function getCourse(key: CompetencyKey): CourseModule {
+  const course = COURSES.find((c) => c.id === key);
+  if (!course) throw new Error(`Capacitación no encontrada: ${key}`);
+  return course;
+}
+
+/** Título comercial (mayúsculas) de una capacitación, para textos de la landing. */
+export const courseTitle = (key: CompetencyKey): string => getCourse(key).title;

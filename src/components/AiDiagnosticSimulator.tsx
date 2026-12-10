@@ -12,14 +12,20 @@ import {
   User,
 } from 'lucide-react';
 import {
-  COURSES,
   DIAGNOSTIC_QUESTIONS,
   LEADER_ROLES,
-  type CompetencyKey,
   type CourseModule,
   type LeaderRole,
 } from '../data/aicroomData';
-import { RadarChart, type RadarMetric } from './RadarChart';
+import { RadarChart } from './RadarChart';
+import {
+  getRoleConfig,
+  isComplete,
+  scoreDiagnostic,
+  type DiagnosticAnswers,
+} from '../services/diagnosticService';
+import { savePendingDiagnostic } from '../services/storageService';
+import { navigate } from '../routes/router';
 import { SlideReveal } from './SlideReveal';
 import { AicroomBot } from './AicroomBot';
 
@@ -36,42 +42,41 @@ const ANALYSIS_STEPS = [
   'Priorizando materias críticas y diseñando “Tu sendero” personalizado...',
 ];
 
-const SHORT_RADAR_LABELS: Record<CompetencyKey, string> = {
-  conoce_equipo: 'Equipo',
-  delegacion: 'Delegación',
-  empatia: 'Empatía',
-  trabajo_equipo: 'Colaboración',
-  liderazgo_estrategico: 'Estrategia',
-  comunicacion_asertiva: 'Asertividad',
-};
-
 export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
   onSelectCourse,
   onOpenPilotModal,
 }) => {
   const [selectedRole, setSelectedRole] = useState<LeaderRole>('Gerente Operativo');
   const [leaderName, setLeaderName] = useState('');
-  const [answers, setAnswers] = useState<Record<string, number>>({
-    q1: 62,
-    q2: 36,
-    q3: 64,
-    q4: 91,
-    q5: 35,
-    q6: 63,
+  // Respuestas por id de opción (antes se guardaba el puntaje; mismo estado inicial).
+  const [answers, setAnswers] = useState<DiagnosticAnswers>({
+    q1: 'q1-b',
+    q2: 'q2-a',
+    q3: 'q3-b',
+    q4: 'q4-c',
+    q5: 'q5-a',
+    q6: 'q6-b',
   });
   const [stage, setStage] = useState<Stage>('input');
   const [analysisStepIndex, setAnalysisStepIndex] = useState(0);
 
-  const roleConfig = useMemo(
-    () => LEADER_ROLES.find((r) => r.id === selectedRole) ?? LEADER_ROLES[1],
-    [selectedRole],
-  );
+  const roleConfig = useMemo(() => getRoleConfig(selectedRole), [selectedRole]);
 
   const answeredCount = Object.keys(answers).length;
-  const allAnswered = answeredCount === DIAGNOSTIC_QUESTIONS.length;
+  const allAnswered = isComplete(answers);
 
-  const handleSelectOption = (questionId: string, score: number) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: score }));
+  const handleSelectOption = (questionId: string, optionId: string) => {
+    setAnswers((prev) => ({ ...prev, [questionId]: optionId }));
+  };
+
+  const handleContinueInPlatform = () => {
+    savePendingDiagnostic({
+      role: selectedRole,
+      leaderName: leaderName.trim(),
+      answers,
+      createdAt: new Date().toISOString(),
+    });
+    navigate('/acceso?origen=diagnostico');
   };
 
   const handleApplyPreset = (preset: 'tecnico_promovido' | 'lider_consolidado') => {
@@ -79,23 +84,23 @@ export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
       setSelectedRole('Gerente Operativo');
       setLeaderName('Roberto Sánchez');
       setAnswers({
-        q1: 38,
-        q2: 36,
-        q3: 64,
-        q4: 62,
-        q5: 35,
-        q6: 63,
+        q1: 'q1-a',
+        q2: 'q2-a',
+        q3: 'q3-b',
+        q4: 'q4-b',
+        q5: 'q5-a',
+        q6: 'q6-b',
       });
     } else {
       setSelectedRole('Coordinador de Área');
       setLeaderName('Laura Mendoza');
       setAnswers({
-        q1: 92,
-        q2: 60,
-        q3: 93,
-        q4: 91,
-        q5: 61,
-        q6: 94,
+        q1: 'q1-c',
+        q2: 'q2-b',
+        q3: 'q3-c',
+        q4: 'q4-c',
+        q5: 'q5-b',
+        q6: 'q6-c',
       });
     }
   };
@@ -114,76 +119,10 @@ export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
     setStage('input');
   };
 
-  const evaluationResults = useMemo(() => {
-    const items = DIAGNOSTIC_QUESTIONS.map((q) => {
-      const score = answers[q.id] ?? 50;
-      const target = roleConfig.benchmark[q.competency];
-      const gap = score - target;
-      const course = COURSES.find((c) => c.id === q.competency)!;
-
-      let status: 'priority' | 'develop' | 'consolidated';
-      if (gap <= -15 || score < 55) {
-        status = 'priority';
-      } else if (gap < 0) {
-        status = 'develop';
-      } else {
-        status = 'consolidated';
-      }
-
-      return {
-        competency: q.competency as CompetencyKey,
-        label: q.competencyLabel,
-        score,
-        target,
-        gap,
-        status,
-        course,
-      };
-    });
-
-    const radarMetrics: RadarMetric[] = items.map((i) => ({
-      label: SHORT_RADAR_LABELS[i.competency],
-      score: i.score,
-      target: i.target,
-    }));
-
-    const overallScore = Math.round(
-      items.reduce((acc, item) => acc + item.score, 0) / items.length,
-    );
-    const priorityItems = items
-      .filter((i) => i.status === 'priority')
-      .sort((a, b) => a.gap - b.gap);
-    const developItems = items
-      .filter((i) => i.status === 'develop')
-      .sort((a, b) => a.gap - b.gap);
-    const consolidatedItems = items
-      .filter((i) => i.status === 'consolidated')
-      .sort((a, b) => b.score - a.score);
-
-    const recommendedRoute = [...priorityItems, ...developItems].slice(0, 4);
-    const finalRoute =
-      recommendedRoute.length > 0
-        ? recommendedRoute
-        : [...items].sort((a, b) => a.score - b.score).slice(0, 2);
-
-    let readinessLabel = 'En desarrollo estratégico';
-    if (overallScore >= 82) {
-      readinessLabel = 'Liderazgo consolidado con oportunidades de refinamiento';
-    } else if (overallScore < 58) {
-      readinessLabel = 'Riesgo operativo y de rotación · Intervención prioritaria';
-    }
-
-    return {
-      items,
-      radarMetrics,
-      overallScore,
-      readinessLabel,
-      priorityItems,
-      developItems,
-      consolidatedItems,
-      recommendedRoute: finalRoute,
-    };
-  }, [answers, roleConfig]);
+  const evaluationResults = useMemo(
+    () => scoreDiagnostic(answers, roleConfig.id),
+    [answers, roleConfig],
+  );
 
   return (
     <section
@@ -385,10 +324,10 @@ export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
 
                     <div className="mt-4 grid gap-2.5">
                       {q.options.map((opt) => {
-                        const isChecked = answers[q.id] === opt.score;
+                        const isChecked = answers[q.id] === opt.id;
                         return (
                           <label
-                            key={opt.label}
+                            key={opt.id}
                             className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-all ${
                               isChecked
                                 ? 'border-[#0038FF] bg-[#EFF6FF]/65 ring-1 ring-[#0038FF]/15'
@@ -399,7 +338,7 @@ export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
                               type="radio"
                               name={q.id}
                               checked={isChecked}
-                              onChange={() => handleSelectOption(q.id, opt.score)}
+                              onChange={() => handleSelectOption(q.id, opt.id)}
                               className="mt-1 h-4 w-4 accent-[#0038FF]"
                             />
                             <span className="block">
@@ -689,6 +628,17 @@ export const AiDiagnosticSimulator: React.FC<AiDiagnosticSimulatorProps> = ({
                       Agendar diagnóstico piloto
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
+                    <button
+                      type="button"
+                      onClick={handleContinueInPlatform}
+                      className="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#0038FF]/30 bg-white px-4 py-3 text-xs font-bold text-[#0038FF] transition-colors hover:bg-[#EFF6FF]"
+                    >
+                      <Route className="h-3.5 w-3.5" />
+                      Continuar en la plataforma con este diagnóstico
+                    </button>
+                    <p className="mt-2 text-center text-[10px] leading-relaxed text-slate-500">
+                      Demo: el resultado se guarda solo en este navegador y no se envía a terceros.
+                    </p>
                   </div>
                 </div>
               </div>

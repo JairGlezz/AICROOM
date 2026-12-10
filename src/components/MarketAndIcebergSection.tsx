@@ -19,6 +19,7 @@ import {
   RESIGNATION_REASONS,
   ICP_SEGMENTS,
   PRIORITY_HUBS,
+  courseTitle,
 } from '../data/aicroomData';
 import { SlideReveal } from './SlideReveal';
 
@@ -63,7 +64,7 @@ const ICEBERG_LAYERS: Record<
       'Son los patrones constantes de respuesta ante la presión, el cambio y la toma de decisiones. Desarrollarlos permite que cada líder aporte criterio, mejora continua e innovación práctica.',
     bullets: [
       'Impulsa la resolución creativa de problemas y la claridad en momentos exigentes.',
-      'Se potencia con el módulo LIDERAZGO ESTRATEGICO Y CREATIVO.',
+      `Se potencia con el módulo ${courseTitle('liderazgo_estrategico')}.`,
     ],
     isSubmerged: true,
   },
@@ -74,7 +75,7 @@ const ICEBERG_LAYERS: Record<
       'Es la percepción que el líder tiene de su propio rol, sus valores y su forma de ejercer autoridad. Una base firme le permite comunicar con claridad y delegar con confianza sin perder visibilidad.',
     bullets: [
       'Libera tiempo clave al instalar acuerdos claros y seguimiento sin microgestión.',
-      'Se fortalece con COMO DELEGAR DE MANERA CLARA y COMUNICACION ASERTIVA.',
+      `Se fortalece con ${courseTitle('delegacion')} y ${courseTitle('comunicacion_asertiva')}.`,
     ],
     isSubmerged: true,
   },
@@ -85,7 +86,7 @@ const ICEBERG_LAYERS: Record<
       'Es la capacidad de comprender a cada integrante del equipo, escuchar con apertura y generar confianza psicológica. Es el pilar que más impacta en el bienestar y la permanencia del talento.',
     bullets: [
       'Reduce fricciones internas y previene el desgaste silencioso en las áreas.',
-      'Se potencia con EMPATIZAR, CONOCE A TU EQUIPO y PROMUEVE EL TRABAJO EN EQUIPO.',
+      `Se potencia con ${courseTitle('empatia')}, ${courseTitle('conoce_equipo')} y ${courseTitle('trabajo_equipo')}.`,
     ],
     isSubmerged: true,
   },
