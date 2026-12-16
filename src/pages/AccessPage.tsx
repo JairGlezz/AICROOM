@@ -48,7 +48,7 @@ export function AccessPage({ required }: { required?: AccessProfile }) {
 
         {required && (
           <p role="status" className="rounded-xl border border-[#0038FF]/20 bg-[#EFF6FF] px-4 py-3 text-sm text-[#0F172A]">
-            Para entrar a esta sección elige el perfil de {required === 'leader' ? 'Líder' : 'Recursos Humanos'}.
+            Para entrar a esta sección elige el perfil de {required === 'leader' ? 'Formación de líderes' : 'Monitoreo de progreso'}.
           </p>
         )}
 
@@ -65,7 +65,7 @@ export function AccessPage({ required }: { required?: AccessProfile }) {
                 </p>
                 <label className="flex items-center gap-2 text-xs font-semibold">
                   <input type="checkbox" checked={importPending} onChange={(e) => setImportPending(e.target.checked)} className="h-4 w-4 accent-[#0038FF]" />
-                  Usar este diagnóstico al entrar como Líder
+                  Usar este diagnóstico al entrar como líder de área
                 </label>
               </div>
             </div>
@@ -76,7 +76,7 @@ export function AccessPage({ required }: { required?: AccessProfile }) {
           <Card className="flex flex-col gap-4">
             <UserRound className="h-9 w-9 rounded-xl bg-[#EFF6FF] p-2 text-[#0038FF]" aria-hidden="true" />
             <div>
-              <h2 className="text-lg font-extrabold">Líder o participante</h2>
+              <h2 className="text-lg font-extrabold">Formación de líderes</h2>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">
                 Diagnóstico, Tu sendero, capacitaciones, retos prácticos, progreso, comunidad y asistente.
               </p>
@@ -90,19 +90,19 @@ export function AccessPage({ required }: { required?: AccessProfile }) {
               </select>
             </label>
             <button type="button" className={`${BTN_PRIMARY} mt-auto`} onClick={() => enter('leader')}>
-              Entrar como Líder <ArrowRight className="h-4 w-4" />
+              Entrar como líder de área <ArrowRight className="h-4 w-4" />
             </button>
           </Card>
           <Card className="flex flex-col gap-4">
             <UsersRound className="h-9 w-9 rounded-xl bg-[#EFF6FF] p-2 text-[#0038FF]" aria-hidden="true" />
             <div>
-              <h2 className="text-lg font-extrabold">Recursos Humanos</h2>
+              <h2 className="text-lg font-extrabold">Monitoreo de progreso</h2>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">
                 Indicadores del equipo, mapa de calor de competencias, perfiles individuales, asignaciones y reportes.
               </p>
             </div>
             <button type="button" className={`${BTN_PRIMARY} mt-auto`} onClick={() => enter('hr')}>
-              Entrar como Recursos Humanos <ArrowRight className="h-4 w-4" />
+              Entrar como administrador de progreso <ArrowRight className="h-4 w-4" />
             </button>
           </Card>
         </div>

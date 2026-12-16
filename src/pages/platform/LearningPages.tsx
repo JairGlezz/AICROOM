@@ -68,7 +68,11 @@ export function CatalogPage() {
     .filter(({ meta, progress }) => meta.name.toLocaleLowerCase('es').includes(search.trim().toLocaleLowerCase('es')) &&
       (filter === 'Todas' || (filter === 'Recomendadas' && path.some(({ courseId }) => courseId === meta.id)) || filter === stateLabel(progress.percent)));
   return <>
-    <PageHeader title="Capacitaciones" description="Consulta el catálogo y continúa desde el tema que estabas revisando." />
+    <PageHeader
+      eyebrow="Programa de capacitación de entrenamiento en habilidades blandas para líderes"
+      title="Capacitaciones"
+      description="Consulta los módulos del programa de entrenamiento en habilidades blandas y continúa desde el tema que estabas revisando."
+    />
     <label className="block max-w-md">Buscar capacitación<input className={INPUT} value={search} onChange={(e) => setSearch(e.target.value)} /></label>
     <div className="my-4 flex flex-wrap gap-2">{filters.map((label) => <button key={label} className={filter === label ? BTN_PRIMARY : BTN_SECONDARY} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>)}</div>
     {entries.length === 0 && <EmptyState icon={BookOpen} title="Sin resultados" description="Cambia el filtro o el texto de búsqueda." />}
@@ -93,7 +97,11 @@ export function CoursePage({ id }: { id: string }) {
   const done = completedLessons(state.lessonProgress, leader.id);
   const next = resumeLesson(course, done, state.lastVisited[leader.id]?.lessonId);
   return <>
-    <PageHeader title={getCourse(course.id).name} description={course.objective} actions={<>
+    <PageHeader
+      eyebrow="Programa de capacitación de entrenamiento en habilidades blandas para líderes"
+      title={getCourse(course.id).name}
+      description={course.objective}
+      actions={<>
       <Link className={BTN_SECONDARY} to={root}>Catálogo</Link>
       <Link className={BTN_PRIMARY} to={`${root}/${id}/${next.module.id}?tema=${next.lesson.id}`}>Continuar donde te quedaste</Link>
     </>} />
@@ -123,7 +131,12 @@ function LessonPage({ module, course }: { module: TrainingModule; course: Course
   useEffect(() => visit(course.id, module.id, lesson.id), [course.id, module.id, lesson.id, visit]);
   const task = getTask(module.practicalTaskId);
   return <>
-    <PageHeader title={module.title} description={module.objective} actions={<Link className={BTN_SECONDARY} to={`${root}/${course.id}`}>{courseTitle(course.id)}</Link>} />
+    <PageHeader
+      eyebrow="Programa de capacitación de entrenamiento en habilidades blandas para líderes"
+      title={module.title}
+      description={module.objective}
+      actions={<Link className={BTN_SECONDARY} to={`${root}/${course.id}`}>{courseTitle(course.id)}</Link>}
+    />
     <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
       <Card className="space-y-3 self-start"><ProgressBar label="Módulo" value={moduleProgress(module, done).percent} />
         <nav aria-label="Temas" className="grid gap-1">{module.lessons.map((entry) => <Link className={entry.id === lesson.id ? BTN_PRIMARY : BTN_SECONDARY} key={entry.id} to={link(entry.id)} aria-current={entry.id === lesson.id ? 'page' : undefined}>{done.has(entry.id) ? '✓ ' : ''}{entry.title}</Link>)}</nav>

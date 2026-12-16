@@ -105,12 +105,12 @@ const PREVIEW_PROFILES: HeroPreviewProfile[] = [
 ];
 
 const KINETIC_ROW_ONE = [
-  'FÁBRICA DE TALENTO',
+  'PROGRAMA DE CAPACITACIÓN DE TALENTO + IA = FÁBRICA DE TALENTO',
+  'ENTRENAMIENTO EN HABILIDADES BLANDAS PARA LÍDERES',
   'LÍDERES ESTRATÉGICOS',
   'DIAGNÓSTICO IA 24/7',
   'MODELO DEL ICEBERG',
   'RETENCIÓN DE TALENTO',
-  'CUMPLIMIENTO LFPDPPP',
 ];
 
 const KINETIC_ROW_TWO = [
@@ -194,9 +194,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPilotModal }) =>
               </h1>
 
               <p className="hero-stagger-3 mt-7 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Tu primer sistema de capacitación personalizada con IA. Diagnostica habilidades
-                blandas, reduce la rotación de personal y fortalece el liderazgo en MiPyMEs sin
-                necesidad de un departamento de RRHH especializado.
+                <strong className="font-bold text-[#0F172A]">
+                  Programa de capacitación de entrenamiento en habilidades blandas para líderes
+                </strong>{' '}
+                impulsado con Inteligencia Artificial. Diagnostica brechas, reduce la rotación de
+                personal y fortalece el liderazgo en MiPyMEs sin necesidad de un departamento de
+                RRHH especializado.
               </p>
 
               {/* Editorial Left-Bar Thesis Statement */}

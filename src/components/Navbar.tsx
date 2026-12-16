@@ -12,8 +12,8 @@ interface NavbarProps {
 const NAV_LINKS = [
   { id: 'propuesta', href: '#propuesta', label: 'Propuesta' },
   { id: 'evidencia', href: '#evidencia', label: 'Evidencia y Mercado' },
-  { id: 'diagnostico', href: '#diagnostico', label: 'Diagnóstico IA (Demo)' },
-  { id: 'catalogo', href: '#catalogo', label: 'Catálogo de Capacitación' },
+  { id: 'diagnostico', href: '#diagnostico', label: 'Diagnóstico IA' },
+  { id: 'catalogo', href: '#catalogo', label: 'Capacitación' },
   { id: 'modelo', href: '#modelo', label: 'Modelo y Privacidad' },
 ];
 
@@ -33,25 +33,25 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div
         className={`relative mx-auto overflow-hidden transition-all duration-300 ${
           isScrolled
-            ? 'max-w-7xl rounded-2xl border border-slate-200/90 surface-glass shadow-xl shadow-slate-900/[0.06]'
+            ? 'max-w-[1400px] rounded-2xl border border-slate-200/90 surface-glass shadow-xl shadow-slate-900/[0.06]'
             : 'max-w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md'
         }`}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+          className={`mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
             isScrolled ? 'h-16' : 'h-[76px]'
           }`}
         >
           <a
             href="#propuesta"
-            className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038FF]"
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038FF]"
             aria-label="AICROOM Inicio"
           >
             <AicroomLogo size={isScrolled ? 'sm' : 'md'} />
           </a>
 
           <nav
-            className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-[#F8FAFC]/80 p-1 xl:flex"
+            className="hidden min-w-0 items-center gap-0.5 rounded-full border border-slate-200/70 bg-[#F8FAFC]/85 p-1 xl:flex"
             aria-label="Navegación principal"
           >
             {NAV_LINKS.map((link) => {
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all ${
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all 2xl:px-3.5 2xl:text-[13px] ${
                     isActive
                       ? 'bg-white text-[#0038FF] shadow-xs ring-1 ring-slate-200/70'
                       : 'text-slate-600 hover:text-[#0F172A]'
@@ -73,23 +73,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
-            <Link to="/acceso" className="rounded-lg px-2 py-2 text-[13px] font-bold text-[#0038FF] hover:bg-[#EFF6FF]">
+            <Link
+              to="/acceso"
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-bold text-[#0038FF] transition-colors hover:bg-[#EFF6FF] 2xl:text-[13px]"
+            >
               Explorar plataforma
             </Link>
             <a
               href="#diagnostico"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#0F172A] transition-all hover:border-[#0038FF]/40 hover:bg-[#EFF6FF] hover:text-[#0038FF]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] transition-all hover:border-[#0038FF]/40 hover:bg-[#EFF6FF] hover:text-[#0038FF] 2xl:px-3.5 2xl:text-[13px]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#0038FF]" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0038FF]" />
               Probar Diagnóstico IA
             </a>
             <button
               type="button"
               onClick={onOpenPilotModal}
-              className="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-[13px] font-semibold text-white shadow-sm shadow-[#0038FF]/25 transition-all hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0038FF]"
+              className="group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#0038FF] px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-[#0038FF]/25 transition-all hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0038FF] 2xl:px-4 2xl:text-[13px]"
             >
               Agendar Piloto
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
 
@@ -98,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 xl:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 xl:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

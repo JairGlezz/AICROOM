@@ -12,7 +12,9 @@ import {
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { TalentFactoryEquationSection } from './components/TalentFactoryEquationSection';
 import { MarketAndIcebergSection } from './components/MarketAndIcebergSection';
+import { AiCompanionScrollSection } from './components/AiCompanionScrollSection';
 import { AiDiagnosticSimulator } from './components/AiDiagnosticSimulator';
 import { TrainingCatalogSection } from './components/TrainingCatalogSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
@@ -51,7 +53,9 @@ export function App() {
 
       <main>
         <HeroSection onOpenPilotModal={() => setPilotModalOpen(true)} />
+        <TalentFactoryEquationSection onOpenPilotModal={() => setPilotModalOpen(true)} />
         <MarketAndIcebergSection />
+        <AiCompanionScrollSection />
         <AiDiagnosticSimulator
           onSelectCourse={(course) => setSelectedCourse(course)}
           onOpenPilotModal={() => setPilotModalOpen(true)}
@@ -95,7 +99,11 @@ export function App() {
       <AccessibleDialog
         open={Boolean(selectedCourse)}
         onClose={() => setSelectedCourse(null)}
-        badge={selectedCourse ? `${selectedCourse.code} · FÁBRICA DE TALENTO` : undefined}
+        badge={
+          selectedCourse
+            ? `${selectedCourse.code} · Programa de capacitación de entrenamiento en habilidades blandas para líderes`
+            : undefined
+        }
         title={selectedCourse?.title ?? ''}
         subtitle={
           selectedCourse ? `${selectedCourse.level} · ${selectedCourse.duration}` : undefined

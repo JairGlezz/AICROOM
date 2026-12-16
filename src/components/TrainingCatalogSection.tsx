@@ -42,14 +42,18 @@ export const TrainingCatalogSection: React.FC<TrainingCatalogSectionProps> = ({
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#0038FF]/15 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0038FF] shadow-xs">
               <GraduationCap className="h-3.5 w-3.5" />
-              FÁBRICA DE TALENTO · Catálogo Oficial para Líderes
+              FÁBRICA DE TALENTO · Programa de capacitación de entrenamiento en habilidades blandas para líderes
             </span>
             <h2 className="mt-4 text-3xl font-extrabold leading-[1.08] text-[#0F172A] sm:text-4xl lg:text-[2.75rem]">
               6 habilidades esenciales que valoran los trabajadores en sus líderes
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-slate-600">
-              Cada capacitación combina microcápsulas 24/7, simulaciones con IA, guías listas para
-              aplicar en la operación y acompañamiento consultivo para cerrar brechas medibles.
+              Nuestro{' '}
+              <strong className="font-bold text-[#0F172A]">
+                programa de capacitación de entrenamiento en habilidades blandas para líderes
+              </strong>{' '}
+              combina microcápsulas 24/7, simulaciones con IA, guías listas para aplicar en la
+              operación y acompañamiento consultivo para cerrar brechas medibles.
             </p>
           </div>
           <div className="inline-flex items-center gap-3 self-start rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs shadow-xs lg:self-auto">

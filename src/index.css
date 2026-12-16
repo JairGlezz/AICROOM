@@ -754,6 +754,56 @@ dialog::backdrop {
     animation: intro-curtain-up 0.6s cubic-bezier(0.7, 0, 0.3, 1) forwards;
     pointer-events: none;
   }
+
+  /* ==========================================================================
+     EXPRESSIVE SCROLL AI FACE ANIMATIONS (AiCompanionScrollSection)
+     ========================================================================== */
+  @keyframes ai-expr-scanline {
+    0% {
+      transform: translateY(0px);
+      opacity: 0.15;
+    }
+    50% {
+      transform: translateY(54px);
+      opacity: 0.45;
+    }
+    100% {
+      transform: translateY(0px);
+      opacity: 0.15;
+    }
+  }
+
+  .ai-expr-blink {
+    animation: bot-blink 4.6s ease-in-out infinite;
+  }
+
+  .ai-expr-wave {
+    animation: bot-antenna-pulse 2.2s ease-in-out infinite;
+  }
+
+  .ai-expr-wave-fast {
+    animation: bot-antenna-pulse 0.9s ease-in-out infinite;
+  }
+
+  .ai-expr-wave-outer {
+    animation: bot-antenna-pulse 1.8s ease-in-out 0.3s infinite;
+  }
+
+  .ai-expr-sparkle-1 {
+    animation: bot-sparkle-twinkle 2.5s ease-in-out infinite;
+  }
+
+  .ai-expr-sparkle-2 {
+    animation: bot-sparkle-twinkle 2.5s ease-in-out 0.7s infinite;
+  }
+
+  .ai-expr-sparkle-3 {
+    animation: bot-sparkle-twinkle 2.5s ease-in-out 1.4s infinite;
+  }
+
+  .ai-expr-scanline {
+    animation: ai-expr-scanline 1.6s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

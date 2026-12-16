@@ -22,6 +22,7 @@ await build({
   bundle: true,
   platform: 'node',
   jsx: 'automatic',
+  loader: { '.png': 'dataurl', '.jpeg': 'dataurl', '.jpg': 'dataurl', '.svg': 'dataurl' },
   logLevel: 'error',
 });
 

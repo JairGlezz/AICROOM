@@ -56,7 +56,10 @@ for (const [name, node, expected] of HR_PAGES) {
 
 test('renderiza la selección de perfil demostrativo', () => {
   const html = render(<AccessPage />);
-  assert.match(html, /Entrar como Líder/);
+  assert.match(html, /Formación de líderes/);
+  assert.match(html, /Entrar como líder de área/);
+  assert.match(html, /Monitoreo de progreso/);
+  assert.match(html, /Entrar como administrador de progreso/);
   assert.match(html, /no es un inicio de sesión/);
 });
 
