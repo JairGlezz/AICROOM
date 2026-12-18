@@ -14,7 +14,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TalentFactoryEquationSection } from './components/TalentFactoryEquationSection';
 import { MarketAndIcebergSection } from './components/MarketAndIcebergSection';
-import { AiCompanionScrollSection } from './components/AiCompanionScrollSection';
 import { AiDiagnosticSimulator } from './components/AiDiagnosticSimulator';
 import { TrainingCatalogSection } from './components/TrainingCatalogSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
@@ -55,7 +54,6 @@ export function App() {
         <HeroSection onOpenPilotModal={() => setPilotModalOpen(true)} />
         <TalentFactoryEquationSection onOpenPilotModal={() => setPilotModalOpen(true)} />
         <MarketAndIcebergSection />
-        <AiCompanionScrollSection />
         <AiDiagnosticSimulator
           onSelectCourse={(course) => setSelectedCourse(course)}
           onOpenPilotModal={() => setPilotModalOpen(true)}
